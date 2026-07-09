@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: cpu-demo
+  namespace: ca-lab
+
+spec:
+  replicas: 10
+
+  selector:
+    matchLabels:
+      app: cpu-demo
+
+  template:
+    metadata:
+      labels:
+        app: cpu-demo
+
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+
+        resources:
+          requests:
+            cpu: "2000m"
+            memory: "512Mi"
+
+          limits:
+            cpu: "2000m"
+            memory: "512Mi"
